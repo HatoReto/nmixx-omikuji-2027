@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSWER新春神社 2027 | NMIXXファン向けおみくじ</title>
+  <!-- 丸みのある日本語フォント（Zen Maru Gothic / M PLUS Rounded 1c） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- html2canvas CDN（結果画像保存用） -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --color-red: #E63946;
+      --color-red-dark: #D62828;
+      --color-white: #FFFFFF;
+      --color-gold: #E9C46A;
+      --color-gold-dark: #D4AF37;
+      --color-orange-gold: #F4A261;
+      --color-sky: #4CC9F0;
+      --color-mint: #72EFDD;
+      --color-sky-soft: #8ECAE6;
+      --color-pink: #FF758F;
+      --color-pink-soft: #FFB3C6;
+      --color-cream: #FFF9F0;
+      --color-text: #4A3728;
+      --color-text-light: #7F6351;
+      --font-main: 'Zen Maru Gothic', 'M PLUS Rounded 1c', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--color-cream);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(76, 201, 240, 0.14) 0%, transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(255, 117, 143, 0.16) 0%, transparent 26%),
+        radial-gradient(circle at 85% 82%, rgba(233, 196, 106, 0.18) 0%, transparent 30%),
+        radial-gradient(circle at 15% 85%, rgba(230, 57, 70, 0.08) 0%, transparent 25%);
+      color: var(--color-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* 背景に舞う梅の花びら・キラキラ装飾 */
+    .bg-decorations {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      opacity: 0.7;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) rotate(0deg) translateX(0px);
+        opacity: 0;
+      }
+      10% { opacity: 0.75; }
+      90% { opacity: 0.65; }
+      100% {
+        transform: translateY(110vh) rotate(360deg) translateX(40px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    @keyframes shakeBox {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-8px, -4px) rotate(-14deg); }
+      30% { transform: translate(8px, 2px) rotate(14deg); }
+      45% { transform: translate(-8px, -2px) rotate(-12deg); }
+      60% { transform: translate(7px, 3px) rotate(12deg); }
+      75% { transform: translate(-5px, -2px) rotate(-8deg); }
+      90% { transform: translate(4px, 1px) rotate(6deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    @keyframes popUpStick {
+      0% { transform: translateY(35px); opacity: 0; }
+      60% { transform: translateY(-18px); opacity: 1; }
+      100% { transform: translateY(-10px); opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* メインコンテナ（スマホ優先・中央配置） */
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      padding: 20px 16px 32px;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ヘッダー */
+    .site-header {
+      text-align: center;
+      margin-bottom: 16px;
+      width: 100%;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--color-sky), #38BDF8);
+      color: var(--color-white);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(76, 201, 240, 0.35);
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .site-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--color-red-dark);
+      letter-spacing: 0.04em;
+      text-shadow: 2px 2px 0px #FFFFFF, 0 4px 12px rgba(230, 57, 70, 0.2);
+      line-height: 1.25;
+    }
+
+    /* 画面切り替え */
+    .screen {
+      width: 100%;
+      display: none;
+      animation: fadeInUp 0.55s ease-out forwards;
+    }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ===== トップ画面 ===== */
+    .top-card {
+      background: var(--color-white);
+      border: 4px solid var(--color-red);
+      border-radius: 28px;
+      padding: 24px 20px 28px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(230, 57, 70, 0.14), 0 0 0 5px rgba(233, 196, 106, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .torii-wrap {
+      margin: -4px auto 8px;
+      width: 150px;
+      animation: floatY 3.5s ease-in-out infinite;
+    }
+
+    .greeting-box {
+      background: linear-gradient(180deg, #FFF5F6 0%, #FFF9F0 100%);
+      border: 2px dashed var(--color-pink);
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin: 12px 0 18px;
+    }
+
+    .greeting-main {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--color-red);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .greeting-sub {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: 1.65;
+    }
+
+    .motifs-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      margin: 10px 0 22px;
+      padding: 0 6px;
+    }
+
+    .motif-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: sway 3.2s ease-in-out infinite;
+    }
+    .motif-item:nth-child(2) { animation-delay: 0.5s; animation-name: floatY; }
+    .motif-item:nth-child(3) { animation-delay: 1s; }
+
+    .draw-btn {
+      width: 100%;
+      max-width: 300px;
+      background: linear-gradient(135deg, #FF5A67 0%, var(--color-red-dark) 100%);
+      color: var(--color-white);
+      border: 3px solid #FFF;
+      border-radius: 999px;
+      padding: 16px 24px;
+      font-family: var(--font-main);
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 8px 0 #A4161A, 0 14px 24px rgba(214, 40, 40, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      position: relative;
+    }
+
+    .draw-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 0 #A4161A, 0 18px 28px rgba(214, 40, 40, 0.4);
+    }
+
+    .draw-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #A4161A, 0 6px 12px rgba(214, 40, 40, 0.3);
+    }
+
+    .one-time-note {
+      font-size: 0.78rem;
+      color: var(--color-text-light);
+      font-weight: 700;
+      margin-top: 16px;
+    }
+
+    /* ===== おみくじ演出画面 ===== */
+    .anim-card {
+      background: var(--color-white);
+      border: 4px solid var(--color-gold-dark);
+      border-radius: 28px;
+      padding: 40px 20px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.25);
+    }
+
+    .omikuji-cylinder-wrap {
+      position: relative;
+      width: 140px;
+      height: 180px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .omikuji-stick {
+      position: absolute;
+      bottom: 85px;
+      width: 24px;
+      height: 75px;
+      background: linear-gradient(90deg, #FDE68A, #F59E0B);
+      border: 2px solid #B45309;
+      border-radius: 6px 6px 2px 2px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 6px;
+      opacity: 0;
+      z-index: 1;
+    }
+    .omikuji-stick::after {
+      content: '';
+      width: 10px;
+      height: 16px;
+      background: var(--color-red);
+      border-radius: 2px;
+    }
+    .omikuji-stick.show {
+      animation: popUpStick 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .omikuji-box {
+      position: relative;
+      z-index: 2;
+      animation: shakeBox 0.75s ease-in-out infinite;
+    }
+    .omikuji-box.stopped {
+      animation: none;
+    }
+
+    .anim-text {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--color-red-dark);
+      animation: sparkle 1s ease-in-out infinite;
+    }
+
+    /* ===== 結果画面（画像保存対象エリア） ===== */
+    .result-capture-area {
+      width: 100%;
+      background: var(--color-cream);
+      border-radius: 28px;
+      padding: 16px 14px 20px;
+      position: relative;
+    }
+    .result-card {
+      background: var(--color-white);
+      border-radius: 24px;
+      padding: 20px 16px 18px;
+      position: relative;
+      overflow: hidden;
+      border: 4px solid var(--color-gold-dark);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 運勢別テーマカラー */
+    /* 大大吉：豪華なゴールド＆レインボー風 */
+    .theme-daidaikichi .result-card {
+      border-color: #D4AF37;
+      background: linear-gradient(180deg, #FFFDF2 0%, #FFFFFF 35%, #F0FBFF 100%);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.32), 0 0 0 4px rgba(76, 201, 240, 0.35);
+    }
+    .theme-daidaikichi .fortune-banner {
+      background: linear-gradient(135deg, #FF758F 0%, #F4A261 25%, #E9C46A 50%, #4CC9F0 80%, #A78BFA 100%);
+      color: #FFFFFF;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
+    .theme-daidaikichi .fortune-tag { background: #D4AF37; color: #FFF; }
+
+    /* 大吉：華やかな赤＆金 */
+    .theme-daikichi .result-card {
+      border-color: #E63946;
+      background: linear-gradient(180deg, #FFF5F6 0%, #FFFFFF 45%);
+      box-shadow: 0 12px 28px rgba(230, 57, 70, 0.2), 0 0 0 4px rgba(233, 196, 106, 0.45);
+    }
+    .theme-daikichi .fortune-banner {
+      background: linear-gradient(135deg, #E63946 0%, #F4A261 100%);
+      color: #FFFFFF;
+    }
+    .theme-daikichi .fortune-tag { background: #E9C46A; color: #5C3D00; }
+
+    /* 中吉：明るい水色＆金 */
+    .theme-chukichi .result-card {
+      border-color: #4CC9F0;
+      background: linear-gradient(180deg, #F0FBFF 0%, #FFFFFF 45%);
+      box-shadow: 0 12px 28px rgba(76, 201, 240, 0.22), 0 0 0 4px rgba(233, 196, 106, 0.4);
+    }
+    .theme-chukichi .fortune-banner {
+      background: linear-gradient(135deg, #4CC9F0 0%, #72EFDD 100%);
+      color: #164E63;
+    }
+    .theme-chukichi .fortune-tag { background: #E9C46A; color: #5C3D00; }
+
+    /* 小吉：かわいいピンク＆赤 */
+    .theme-shokichi .result-card {
+      border-color: #FF758F;
+      background: linear-gradient(180deg, #FFF5F7 0%, #FFFFFF 45%);
+      box-shadow: 0 12px 28px rgba(255, 117, 143, 0.22), 0 0 0 4px rgba(255, 179, 198, 0.5);
+    }
+    .theme-shokichi .fortune-banner {
+      background: linear-gradient(135deg, #FF758F 0%, #FFB3C6 100%);
+      color: #FFFFFF;
+      text-shadow: 0 1px 4px rgba(230, 57, 70, 0.25);
+    }
+    .theme-shokichi .fortune-tag { background: #E63946; color: #FFFFFF; }
+
+    /* 吉：爽やかな水色＆ピンク */
+    .theme-kichi .result-card {
+      border-color: #8ECAE6;
+      background: linear-gradient(180deg, #F4FBFF 0%, #FFFFFF 50%, #FFF7FA 100%);
+      box-shadow: 0 12px 28px rgba(142, 202, 230, 0.25), 0 0 0 4px rgba(255, 179, 198, 0.45);
+    }
+    .theme-kichi .fortune-banner {
+      background: linear-gradient(135deg, #8ECAE6 0%, #FFB3C6 100%);
+      color: #4A3728;
+    }
+    .theme-kichi .fortune-tag { background: #4CC9F0; color: #FFFFFF; }
+
+    .result-card-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .result-card-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--color-red-dark);
+      letter-spacing: 0.05em;
+    }
+
+    .fortune-banner {
+      border-radius: 18px;
+      padding: 16px 12px;
+      text-align: center;
+      margin-bottom: 16px;
+      position: relative;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .fortune-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .fortune-rank {
+      font-size: 2.35rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .fortune-summary {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    /* 5つの運勢リスト */
+    .luck-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .luck-item {
+      background: #FFFDF9;
+      border: 2px solid #F3E5D0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .luck-badge {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--color-red), var(--color-pink));
+      color: #FFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 10px;
+      min-width: 96px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(230, 57, 70, 0.2);
+    }
+
+    .luck-badge.live { background: linear-gradient(135deg, #E63946, #F4A261); }
+    .luck-badge.ticket { background: linear-gradient(135deg, #D4AF37, #E9C46A); color: #4A3728; }
+    .luck-badge.oshi { background: linear-gradient(135deg, #FF758F, #FFB3C6); }
+    .luck-badge.nswer { background: linear-gradient(135deg, #4CC9F0, #8ECAE6); color: #164E63; }
+    .luck-badge.goods { background: linear-gradient(135deg, #F4A261, #E63946); }
+
+    .luck-comment {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: 1.45;
+      padding-top: 2px;
+    }
+
+    /* ラッキーメンバー＆ラッキーソング（目立つカード表示） */
+    .lucky-specials {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .special-card {
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: center;
+      position: relative;
+    }
+
+    .special-card.member {
+      background: linear-gradient(135deg, #E8F9FF 0%, #FFF0F5 100%);
+      border: 2.5px solid var(--color-sky);
+    }
+
+    .special-card.song {
+      background: linear-gradient(135deg, #FFF8E7 0%, #FFEFF3 100%);
+      border: 2.5px solid var(--color-gold-dark);
+    }
+    .special-label {
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--color-text-light);
+      margin-bottom: 3px;
+    }
+
+    .special-value {
+      font-size: 1.38rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .special-card.member .special-value {
+      color: #0284C7;
+    }
+
+    .special-card.song .special-value {
+      color: var(--color-red-dark);
+    }
+
+    .special-comment {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: 1.4;
+    }
+
+    .capture-footer {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #9A7B68;
+      margin-top: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ===== アクションボタン群 ===== */
+    .actions-wrap {
+      width: 100%;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .action-btn {
+      width: 100%;
+      max-width: 340px;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-family: var(--font-main);
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #4CC9F0 0%, #0EA5E9 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #0284C7, 0 10px 18px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-share {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #000000, 0 10px 18px rgba(15, 23, 42, 0.25);
+    }
+
+    .share-guide {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--color-red-dark);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--color-pink-soft);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: center;
+      line-height: 1.45;
+      max-width: 340px;
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(74, 55, 40, 0.92);
+      color: #FFF;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 100;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* フッター（作成者表記） */
+    .site-footer {
+      text-align: center;
+      padding: 16px 10px 24px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #A08270;
+      letter-spacing: 0.04em;
+      z-index: 1;
+    }
+
+    /* PC画面での微調整 */
+    @media (min-width: 600px) {
+      .app-container {
+        padding-top: 28px;
+      }
+      .site-title {
+        font-size: 1.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 背景の舞う花びら・キラキラ -->
+  <div class="bg-decorations" id="bgDecorations"></div>
+
+  <main class="app-container">
+    <!-- サイトヘッダー -->
+    <header class="site-header">
+      <div class="header-badge">
+        <span>🎍</span>
+        <span>NMIXX FAN OMIKUJI</span>
+        <span>🕊</span>
+      </div>
+      <h1 class="site-title">NSWER新春神社 2027</h1>
+    </header>
+
+    <!-- ① トップ画面 -->
+    <section id="topScreen" class="screen">
+      <div class="top-card">
+        <!-- ポップな鳥居SVG -->
+        <div class="torii-wrap">
+          <svg viewBox="0 0 180 120" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="鳥居イラスト">
+            <!-- 梅の花（左） -->
+            <g transform="translate(22, 26)">
+              <circle cx="0" cy="-7" r="6" fill="#FFB3C6"/>
+              <circle cx="7" cy="-2" r="6" fill="#FFB3C6"/>
+              <circle cx="4" cy="6" r="6" fill="#FFB3C6"/>
+              <circle cx="-4" cy="6" r="6" fill="#FFB3C6"/>
+              <circle cx="-7" cy="-2" r="6" fill="#FFB3C6"/>
+              <circle cx="0" cy="0" r="3.5" fill="#E9C46A"/>
+            </g>
+            <!-- 梅の花（右） -->
+            <g transform="translate(158, 30)">
+              <circle cx="0" cy="-6" r="5.5" fill="#4CC9F0"/>
+              <circle cx="6" cy="-1" r="5.5" fill="#4CC9F0"/>
+              <circle cx="4" cy="5.5" r="5.5" fill="#4CC9F0"/>
+              <circle cx="-4" cy="5.5" r="5.5" fill="#4CC9F0"/>
+              <circle cx="-6" cy="-1" r="5.5" fill="#4CC9F0"/>
+              <circle cx="0" cy="0" r="3" fill="#FFF"/>
+            </g>
+            <!-- 鳥居本体 -->
+            <rect x="44" y="34" width="16" height="80" rx="5" fill="#E63946"/>
+            <rect x="120" y="34" width="16" height="80" rx="5" fill="#E63946"/>
+            <rect x="26" y="48" width="128" height="14" rx="7" fill="#E63946"/>
+            <path d="M18 24 Q90 36 162 24 L158 38 Q90 48 22 38 Z" fill="#D62828"/>
+            <path d="M14 19 Q90 31 166 19 L164 26 Q90 38 16 26 Z" fill="#E9C46A"/>
+            <!-- 額束 -->
+            <rect x="81" y="36" width="18" height="22" rx="4" fill="#4A3728" stroke="#E9C46A" stroke-width="2.5"/>
+            <text x="90" y="51" font-size="11" fill="#FFF" font-weight="900" text-anchor="middle" font-family="sans-serif">祝</text>
+          </svg>
+        </div>
+
+        <div class="greeting-box">
+          <p class="greeting-main">あけましておめでとうございます！</p>
+          <p class="greeting-sub">
+            2027年もNMIXXとNSWERにとって、<br>
+            幸せいっぱいの一年になりますように♡
+          </p>
+        </div>
+
+        <!-- お正月モチーフ（だるま・鏡餅・絵馬） -->
+        <div class="motifs-row">
+          <!-- だるま -->
+          <div class="motif-item">
+            <svg viewBox="0 0 80 80" width="66" height="66" xmlns="http://www.w3.org/2000/svg" aria-label="だるま">
+              <ellipse cx="40" cy="44" rx="31" ry="30" fill="#E63946"/>
+              <path d="M18 42 Q40 24 62 42 Q60 66 40 68 Q20 66 18 42 Z" fill="#FFF9F0"/>
+              <!-- 顔 -->
+              <ellipse cx="40" cy="36" rx="22" ry="15" fill="#FFF"/>
+              <circle cx="31" cy="35" r="4.5" fill="#2B2D42"/>
+              <circle cx="49" cy="35" r="4.5" fill="#2B2D42"/>
+              <circle cx="32.5" cy="33.5" r="1.4" fill="#FFF"/>
+              <circle cx="50.5" cy="33.5" r="1.4" fill="#FFF"/>
+              <path d="M24 27 Q31 23 36 28" stroke="#2B2D42" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M44 28 Q49 23 56 27" stroke="#2B2D42" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M35 43 Q40 46 45 43" stroke="#E63946" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <!-- 金模様 -->
+              <path d="M27 59 Q40 53 53 59" stroke="#E9C46A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <circle cx="40" cy="64" r="3.5" fill="#E9C46A"/>
+            </svg>
+          </div>
+          <!-- 鏡餅 -->
+          <div class="motif-item">
+            <svg viewBox="0 0 80 86" width="70" height="75" xmlns="http://www.w3.org/2000/svg" aria-label="鏡餅">
+              <!-- 三方 -->
+              <rect x="14" y="64" width="52" height="10" rx="3" fill="#E9C46A"/>
+              <rect x="20" y="72" width="40" height="8" rx="2" fill="#D4AF37"/>
+              <!-- 餅 -->
+              <ellipse cx="40" cy="54" rx="26" ry="14" fill="#FFFFFF" stroke="#F1E5D6" stroke-width="2"/>
+              <ellipse cx="40" cy="37" rx="19" ry="11" fill="#FFFFFF" stroke="#F1E5D6" stroke-width="2"/>
+              <!-- 水引リボン（水色アクセント） -->
+              <path d="M22 46 Q40 50 58 46" stroke="#4CC9F0" stroke-width="2.5" fill="none"/>
+              <!-- みかん -->
+              <path d="M38 14 Q42 8 46 14" stroke="#2A9D8F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="40" cy="22" rx="10" ry="8" fill="#F4A261"/>
+              <circle cx="37" cy="19.5" r="2" fill="#FFE8CC" opacity="0.7"/>
+            </svg>
+          </div>
+
+          <!-- 絵馬 -->
+          <div class="motif-item">
+            <svg viewBox="0 0 84 74" width="68" height="60" xmlns="http://www.w3.org/2000/svg" aria-label="絵馬">
+              <path d="M30 8 Q42 0 54 8" stroke="#FF758F" stroke-width="3" fill="none"/>
+              <path d="M10 26 L42 10 L74 26 L74 62 Q74 66 70 66 L14 66 Q10 66 10 62 Z" fill="#FDE6C4" stroke="#D4AF37" stroke-width="3"/>
+              <circle cx="42" cy="18" r="3" fill="#FFF"/>
+              <text x="42" y="47" font-size="14" fill="#E63946" font-weight="900" text-anchor="middle" font-family="sans-serif">神席</text>
+              <circle cx="23" cy="52" r="4" fill="#4CC9F0" opacity="0.7"/>
+              <circle cx="61" cy="52" r="4" fill="#FF758F" opacity="0.7"/>
+            </svg>
+          </div>
+        </div>
+
+        <button id="drawOmikujiBtn" class="draw-btn" type="button">
+          おみくじを引く！
+        </button>
+
+        <p class="one-time-note">※おみくじはお1人様1回限定です</p>
+      </div>
+    </section>
+
+    <!-- ② おみくじ演出画面 -->
+    <section id="animationScreen" class="screen">
+      <div class="anim-card">
+        <div class="omikuji-cylinder-wrap">
+          <div id="omikujiStick" class="omikuji-stick"></div>
+          <div id="omikujiBox" class="omikuji-box">
+            <svg viewBox="0 0 100 130" width="96" height="125" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="20,25 80,25 88,110 12,110" fill="#E63946" stroke="#D4AF37" stroke-width="4"/>
+              <rect x="18" y="18" width="64" height="14" rx="5" fill="#D4AF37"/>
+              <rect x="10" y="106" width="80" height="14" rx="5" fill="#D4AF37"/>
+              <rect x="33" y="42" width="34" height="52" rx="6" fill="#FFF9F0" stroke="#E9C46A" stroke-width="2"/>
+              <text x="50" y="65" font-size="14" font-weight="900" fill="#E63946" text-anchor="middle" font-family="sans-serif">御</text>
+              <text x="50" y="83" font-size="14" font-weight="900" fill="#E63946" text-anchor="middle" font-family="sans-serif">籤</text>
+            </svg>
+          </div>
+        </div>
+        <p id="animText" class="anim-text">運勢をうらない中…✨</p>
+      </div>
+    </section>
+
+    <!-- ③ おみくじ結果画面 -->
+    <section id="resultScreen" class="screen">
+      <!-- 画像保存対象エリア -->
+      <div id="captureArea" class="result-capture-area">
+        <div class="result-card">
+          <div class="result-card-header">
+            <div class="result-card-title">🎍 NSWER新春神社 2027 🕊</div>
+          </div>
+
+          <div class="fortune-banner">
+            <span class="fortune-tag">2027年の運勢</span>
+            <div id="resRank" class="fortune-rank">大吉</div>
+            <p id="resSummary" class="fortune-summary"></p>
+          </div>
+
+          <div class="luck-grid">
+            <div class="luck-item">
+              <span class="luck-badge live">🎤 ライブ運</span>
+              <span id="resLive" class="luck-comment"></span>
+            </div>
+            <div class="luck-item">
+              <span class="luck-badge ticket">🎫 チケット運</span>
+              <span id="resTicket" class="luck-comment"></span>
+            </div>
+            <div class="luck-item">
+              <span class="luck-badge oshi">💖 推し活運</span>
+              <span id="resOshi" class="luck-comment"></span>
+            </div>
+            <div class="luck-item">
+              <span class="luck-badge nswer">🤝 NSWER交流運</span>
+              <span id="resNswer" class="luck-comment"></span>
+            </div>
+            <div class="luck-item">
+              <span class="luck-badge goods">🎁 グッズ運</span>
+              <span id="resGoods" class="luck-comment"></span>
+            </div>
+          </div>
+
+          <div class="lucky-specials">
+            <div class="special-card member">
+              <div class="special-label">✨ ラッキーメンバー ✨</div>
+              <div id="resMember" class="special-value"></div>
+              <div id="resMemberComment" class="special-comment"></div>
+            </div>
+
+            <div class="special-card song">
+              <div class="special-label">♪ ラッキーソング ♪</div>
+              <div id="resSong" class="special-value"></div>
+              <div id="resSongComment" class="special-comment"></div>
+            </div>
+          </div>
+
+          <div class="capture-footer">Created by HatoReto</div>
+        </div>
+      </div>
+
+      <!-- アクションボタン -->
+      <div class="actions-wrap">
+        <button id="saveImageBtn" class="action-btn btn-save" type="button">
+          <span>📥</span>
+          <span>画像を保存</span>
+        </button>
+
+        <button id="shareXBtn" class="action-btn btn-share" type="button">
+          <span>𝕏</span>
+          <span>Xで共有する</span>
+        </button>
+
+        <p class="share-guide">
+          ※「画像を保存」を押してから、<br>Xの投稿画面で画像を添付して投稿してね！
+        </p>
+      </div>
+    </section>
+  </main>
+<!-- 作成者表記 -->
+  <footer class="site-footer">
+    Created by HatoReto
+  </footer>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 【公開時設定】X共有時に投稿文へ挿入するサイトURL
+    // 公開後に固定URLを使いたい場合は、ここを書き換えてください。
+    // 例: const SITE_URL = "https://hatoreto.github.io/nswer-shrine-2027/";
+    // =========================================================================
+    const SITE_URL = window.location.href;
+
+    const STORAGE_KEY = 'nswer_shrine_2027_result_v1';
+
+    // 運勢データ（確率合計：5 + 20 + 30 + 25 + 20 = 100%）
+    const FORTUNES = [
+      {
+        rank: '大大吉',
+        probability: 5,
+        themeClass: 'theme-daidaikichi',
+        summaries: [
+          '伝説レベルの強運キター！2027年はNMIXXとの幸せが止まらない最高の一年♡',
+          '奇跡が連発するミラクルイヤー！やりたい推し活が全部叶う予感大◎'
+        ]
+      },
+      {
+        rank: '大吉',
+        probability: 20,
+        themeClass: 'theme-daikichi',
+        summaries: [
+          'キラキラ笑顔があふれる一年！NMIXXからたくさんの元気をもらえそう✨',
+          '運気は絶好調！ライブもカムバも全力で楽しめるハッピーな2027年！'
+        ]
+      },
+      {
+        rank: '中吉',
+        probability: 30,
+        themeClass: 'theme-chukichi',
+        summaries: [
+          'とっても心地いい幸運の波が来てるよ！推し活の楽しい予定が増えそう♪',
+          '日々の小さな幸せが積み重なる一年。NMIXXの音楽がいつも味方！'
+        ]
+      },
+      {
+        rank: '小吉',
+        probability: 25,
+        themeClass: 'theme-shokichi',
+        summaries: [
+          'ほっこり嬉しい出来事が舞い込む一年！マイペースな推し活が吉◎',
+          'じんわり運気上昇中！新しいお気に入りの瞬間に出会える予感♡'
+        ]
+      },
+      {
+        rank: '吉',
+        probability: 20,
+        themeClass: 'theme-kichi',
+        summaries: [
+          '穏やかで幸せいっぱいな一年！笑顔で過ごすほどさらに運気アップ🕊',
+          'あなたらしい応援スタイルが輝く年。素敵なご縁に恵まれそう！'
+        ]
+      }
+    ];
+
+    // 各運勢のコメント候補
+    const COMMENTS = {
+      live: [
+        '爆音の生歌に心が震える最高の体験ができそう！',
+        'ペンライトを振る手が止まらない神セトリに出会える予感♪',
+        '推しの満開の笑顔をバッチリ見届けられるラッキーイヤー！',
+        'アンコールまで涙と笑顔でいっぱいの忘れられない日に◎',
+        '会場の一体感に包まれて、幸せMAXな時間を過ごせそう！'
+      ],
+      ticket: [
+        '「当選」の文字を見て飛び上がる瞬間が来るかも…！',
+        'ここぞという勝負の申し込みで強運を発揮できそう◎',
+        '良席に恵まれる気配！視界クリアでライブを楽しめそう✨',
+        'お友達との協力で嬉しいチケット運が巡ってくる予感！',
+        'あきらめず応募すると素敵なチャンスが舞い込むよ♪'
+      ],
+      oshi: [
+        '新しいビジュに毎回ときめいて毎日がもっと楽しくなる！',
+        '推しの何気ない一言にたくさん救われて元気100倍♡',
+        'コンテンツを見返す時間が最高の癒やしタイムに◎',
+        '好きがますます深まって、充実した推し活イヤーになりそう！',
+        'あなたの愛がきっと届いているはず。自信を持って応援しよう🕊'
+      ],
+      nswer: [
+        'SNSや現場で気の合うNSWER仲間と仲良くなれそう！',
+        '感想を語り合う時間が楽しすぎてあっという間に過ぎるよ♪',
+        '優しいNSWERとの素敵な交流が増えて笑顔いっぱい◎',
+        '「分かる〜！」と盛り上がれる運命の出会いがあるかも！',
+        'いいねやリプから温かい輪がどんどん広がる一年✨'
+      ],
+      goods: [
+        '開封の儀で推しが自引きできるミラクルが起きる予感！',
+        'ビジュ大優勝のグッズに出会えて大満足のお買い物ができそう◎',
+        '欲しかった限定アイテムをタイミングよくゲットできるかも♪',
+        'かわいいトレカやアクスタがあなたの元にたくさん集まりそう！',
+        'お気に入りのグッズとのお出かけが運気アップのカギ✨'
+      ]
+    };
+
+    // ラッキーメンバー（NMIXX 6人）
+    const MEMBERS = [
+      {
+        name: 'LILY',
+        comments: [
+          '圧倒的な歌声と明るい笑顔が、あなたにハッピーを届けてくれるよ！',
+          'ポジティブなエネルギー全開！迷ったら思い切って進んでみよう♪'
+        ]
+      },
+      {
+        name: 'HAEWON',
+        comments: [
+          'ユーモアとキレのあるセンスで、毎日が笑顔いっぱいになりそう！',
+          '頼れるリーダーパワーで、仕事や勉強もバッチリうまくいく予感◎'
+        ]
+      },
+      {
+        name: 'SULLYOON',
+        comments: [
+          'お人形さんのような透明感に癒やされて、心もピカピカに✨',
+          '優しくて芯のあるパワーが、あなたの毎日をそっと応援してくれるよ♡'
+        ]
+      },
+      {
+        name: 'BAE',
+        comments: [
+          'クールとキュートのギャップに元気をもらえる最高の一年に！',
+          'ノリのいいテンションで、楽しい予定がどんどん舞い込みそう♪'
+        ]
+      },
+      {
+        name: 'JIWOO',
+        comments: [
+          '弾ける笑顔と可愛さに心がぽかぽか！運気も急上昇する予感◎',
+          'パワフルな表現力を見習えば、新しいことにも楽しく挑戦できるよ！'
+        ]
+      },
+      {
+        name: 'KYUJIN',
+        comments: [
+          '全力のダンスと頼もしさで、あなたのやる気スイッチがONに！',
+          'マンネのキラキラパワーで、2027年もフレッシュに駆け抜けよう✨'
+        ]
+      }
+    ];
+
+    // ラッキーソング（曲名のみ表示）
+    const SONGS = [
+      { name: 'O.O', comment: '始まりのワクワク感！新しい挑戦にピッタリの一曲。' },
+      { name: 'DICE', comment: '運命のサイコロを振る勇気が湧いてくる強運ソング！' },
+      { name: 'Love Me Like This', comment: '自分を大好きになれるハッピー全開な一曲♡' },
+      { name: 'Roller Coaster', comment: 'ドキドキする楽しい予定が次々やってくる予感♪' },
+      { name: "Party O'Clock", comment: '毎日がパーティーみたいにキラキラ輝くラッキーソング！' },
+      { name: 'Soñar (Breaker)', comment: '夢に向かって突き進むパワーをもらえる熱い一曲✨' },
+      { name: 'DASH', comment: '迷わずダッシュ！チャンスを掴み取れる勝負曲◎' },
+      { name: 'See that?', comment: 'あなたらしい個性がいちばん輝く自信アップソング！' },
+      { name: 'Know About Me', comment: '新しい自分の魅力に気づけるクールな一曲。' },
+      { name: 'High Horse', comment: '一歩先の未来へ羽ばたく力をくれるドラマチックな一曲🕊' }
+    ];
+
+    // ランダム選出ヘルパー
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    // 確率に基づいた運勢抽選
+    function drawFortune() {
+      const rand = Math.random() * 100;
+      let cumulative = 0;
+      for (const fortune of FORTUNES) {
+        cumulative += fortune.probability;
+        if (rand < cumulative) {
+          return fortune;
+        }
+      }
+      return FORTUNES[FORTUNES.length - 1];
+    }
+
+    // おみくじ結果を生成
+    function generateResult() {
+      const fortune = drawFortune();
+      const member = pickRandom(MEMBERS);
+      const song = pickRandom(SONGS);
+
+      return {
+        rank: fortune.rank,
+        themeClass: fortune.themeClass,
+        summary: pickRandom(fortune.summaries),
+        live: pickRandom(COMMENTS.live),
+        ticket: pickRandom(COMMENTS.ticket),
+        oshi: pickRandom(COMMENTS.oshi),
+        nswer: pickRandom(COMMENTS.nswer),
+        goods: pickRandom(COMMENTS.goods),
+        memberName: member.name,
+        memberComment: pickRandom(member.comments),
+        songName: song.name,
+        songComment: song.comment
+      };
+    }
+
+    // localStorageから取得
+    function loadSavedResult() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+    // localStorageへ保存
+    function saveResult(result) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
+      } catch (e) {
+        // ストレージ制限時は無視
+      }
+    }
+
+    // 画面切り替え
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(el => {
+        el.classList.remove('active');
+      });
+      const target = document.getElementById(screenId);
+      if (target) {
+        target.classList.add('active');
+      }
+    }
+
+    // 結果データをDOMへ反映
+    let currentResult = null;
+    function renderResult(result) {
+      currentResult = result;
+      const captureArea = document.getElementById('captureArea');
+      captureArea.className = `result-capture-area ${result.themeClass}`;
+
+      document.getElementById('resRank').textContent = result.rank;
+      document.getElementById('resSummary').textContent = result.summary;
+      document.getElementById('resLive').textContent = result.live;
+      document.getElementById('resTicket').textContent = result.ticket;
+      document.getElementById('resOshi').textContent = result.oshi;
+      document.getElementById('resNswer').textContent = result.nswer;
+      document.getElementById('resGoods').textContent = result.goods;
+      document.getElementById('resMember').textContent = result.memberName;
+      document.getElementById('resMemberComment').textContent = result.memberComment;
+      document.getElementById('resSong').textContent = result.songName;
+      document.getElementById('resSongComment').textContent = result.songComment;
+    }
+
+    // トースト表示
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    // 背景の梅の花びら＆水色キラキラを生成（軽量）
+    function createBgDecorations() {
+      const container = document.getElementById('bgDecorations');
+      const colors = ['#FFB3C6', '#4CC9F0', '#E9C46A', '#FF758F', '#FFFFFF'];
+      const count = 14;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'petal';
+        const size = 10 + Math.random() * 12;
+        const left = Math.random() * 100;
+        const duration = 9 + Math.random() * 10;
+        const delay = Math.random() * 10;
+        const color = colors[i % colors.length];
+
+        el.style.left = `${left}%`;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.animationDuration = `${duration}s`;
+        el.style.animationDelay = `-${delay}s`;
+
+        if (i % 3 === 0) {
+          // キラキラ星
+          el.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z" fill="${color}"/></svg>`;
+        } else {
+          // 丸い花びら
+          el.innerHTML = `<svg viewBox="0 0 20 20" width="${size}" height="${size}"><ellipse cx="10" cy="10" rx="8" ry="5.5" fill="${color}"/></svg>`;
+        }
+        container.appendChild(el);
+      }
+    }
+
+    // おみくじボタン押下時の演出と遷移
+    function handleDrawClick() {
+      const existing = loadSavedResult();
+      if (existing) {
+        renderResult(existing);
+        showScreen('resultScreen');
+        return;
+      }
+
+      const result = generateResult();
+      saveResult(result);
+
+      showScreen('animationScreen');
+      const box = document.getElementById('omikujiBox');
+      const stick = document.getElementById('omikujiStick');
+      const text = document.getElementById('animText');
+
+      box.classList.remove('stopped');
+      stick.classList.remove('show');
+      text.textContent = '運勢をうらない中…✨';
+
+      setTimeout(() => {
+        box.classList.add('stopped');
+        stick.classList.add('show');
+        text.textContent = '出た〜！結果は…！';
+      }, 1150);
+
+      setTimeout(() => {
+        renderResult(result);
+        showScreen('resultScreen');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 1900);
+    }
+
+    // 結果画像をPNG保存
+    async function handleSaveImage() {
+      const btn = document.getElementById('saveImageBtn');
+      const area = document.getElementById('captureArea');
+      if (!area) return;
+
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+      showToast('画像を生成しています…');
+
+      try {
+        // フォント読み込み完了を待機
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const canvas = await html2canvas(area, {
+          scale: 2,
+          backgroundColor: '#FFF9F0',
+          useCORS: true,
+          logging: false
+        });
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = 'nswer-shrine-2027.png';
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('画像を保存しました！');
+      } catch (err) {
+        showToast('画像の保存に失敗しました。もう一度お試しください。');
+      } finally {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+      }
+    }
+
+    // X共有（Intent URLを新規タブで開く）
+    function handleShareX() {
+      if (!currentResult) return;
+      const text = `🎍2027年のおみくじ結果は【${currentResult.rank}】でした！✨\n\n今年もNMIXXと素敵な一年になりますように🕊\n\nみんなもぜひ占ってみてね！⤵︎\n${SITE_URL}\n\n#NMIXX #NSWER #NSWER新春神社2027`;
+      const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+      window.open(intentUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // 初期化
+    document.addEventListener('DOMContentLoaded', () => {
+      createBgDecorations();
+
+      document.getElementById('drawOmikujiBtn').addEventListener('click', handleDrawClick);
+      document.getElementById('saveImageBtn').addEventListener('click', handleSaveImage);
+      document.getElementById('shareXBtn').addEventListener('click', handleShareX);
+
+      // 保存済み結果があればトップ画面をスキップして直接結果画面を表示
+      const saved = loadSavedResult();
+      if (saved) {
+        renderResult(saved);
+        showScreen('resultScreen');
+      } else {
+        showScreen('topScreen');
+      }
+    });
+  </script>
+</body>
+</html>
