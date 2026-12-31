@@ -1265,7 +1265,7 @@
       }, 1900);
     }
 
-    // 結果画像をPNG保存
+        // 結果画像をPNG保存
     async function handleSaveImage() {
       const btn = document.getElementById('saveImageBtn');
       const area = document.getElementById('captureArea');
@@ -1286,6 +1286,21 @@
           useCORS: true,
           logging: false
         });
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        const file = blob ? new File([blob], 'nswer-shrine-2027.png', { type: 'image/png' }) : null;
+
+        // スマホ等でファイル共有シートが使える場合
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'NSWER新春神社 2027'
+          });
+          showToast('共有メニューから画像を保存してね！');
+          return;
+        }
+
+        // 通常のダウンロード（PC・非対応ブラウザ向け）
         const dataUrl = canvas.toDataURL('image/png');
         const link = document.createElement('a');
         link.download = 'nswer-shrine-2027.png';
@@ -1295,7 +1310,11 @@
         document.body.removeChild(link);
         showToast('画像を保存しました！');
       } catch (err) {
-        showToast('画像の保存に失敗しました。もう一度お試しください。');
+        if (err && err.name === 'AbortError') {
+          showToast('保存をキャンセルしました。');
+        } else {
+          showToast('画像の保存に失敗しました。もう一度お試しください。');
+        }
       } finally {
         btn.disabled = false;
         btn.style.opacity = '1';
